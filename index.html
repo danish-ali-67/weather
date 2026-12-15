@@ -3,8 +3,11 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/x-icon" href="/icon1.png" />
     <title>Weather App</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link href="weather1.css" rel="stylesheet">
   </head>
   
@@ -16,20 +19,24 @@
     <aside class="weather-sidebar">
 
       <a href="#" class="sidebar-brand">
-        ☁ Weatherly
+        <img src="icon1.png" alt="Weatherly logo">
+        Weatherly
       </a>
 
       <nav class="sidebar-nav">
         <a href="#" class="sidebar-link active">
-          <span>⌂</span> Home
+          <i class="bi bi-house-door"></i>
+           Home
         </a>
 
         <a href="#forecast" class="sidebar-link">
-          <span>▦</span> Forecast
+           <i class="bi bi-cloud-sun"></i>
+           Forecast
         </a>
 
         <a href="#weatherDetails" class="sidebar-link">
-          <span>◉</span> Weather Details
+           <i class="bi bi-thermometer-half"></i>
+           Weather Details
         </a>
       </nav>
 

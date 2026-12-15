@@ -752,3 +752,39 @@ img {
     margin-top: 12px;
 }
 
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.sidebar-brand img {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+.sidebar-link i {
+    font-size: 19px;
+    width: 22px;
+    display: inline-flex;
+    justify-content: center;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.sidebar-link:hover i {
+    transform: translateX(3px);
+    color: #38BDF8;
+}
+
+.sidebar-link.active i {
+    color: #38BDF8;
+}
+
+.weather-sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    align-self: flex-start;
+}
