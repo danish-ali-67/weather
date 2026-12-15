@@ -7,48 +7,49 @@ const cities = ["Srinagar", "Delhi", "Mumbai", "Chennai", "Kolkata", "Bangalore"
 function setText(id, value) {
     document.getElementById(id).textContent = value;
 }
+
 function changeBackground(weatherType) {
 
     const body = document.body;
 
-    switch(weatherType.toLowerCase()) {
+    // Remove the previous weather class
+    body.classList.remove(
+        "weather-clear",
+        "weather-clouds",
+        "weather-rain",
+        "weather-snow",
+        "weather-thunderstorm"
+    );
+
+    // Add the class for the current weather
+    switch (weatherType.toLowerCase()) {
 
         case "clear":
-            body.style.background =
-            "linear-gradient(to right, #56ccf2, rgb(112, 165, 236))";
-            body.style.color = "white";
+            body.classList.add("weather-clear");
             break;
 
         case "clouds":
-            body.style.background =
-            "linear-gradient(to right, #bdc3c7, #2c3e50)";
-            body.style.color = "white";
+            body.classList.add("weather-clouds");
             break;
 
         case "rain":
-            body.style.background =
-            "linear-gradient(to right, #4b79a1, #283e51)";
-            body.style.color = "white";
+        case "drizzle":
+            body.classList.add("weather-rain");
             break;
 
         case "snow":
-            body.style.background =
-            "linear-gradient(to right, #e6dada, #274046)";
-            body.style.color = "black";
+            body.classList.add("weather-snow");
             break;
 
         case "thunderstorm":
-            body.style.background =
-            "linear-gradient(to right, #232526, #414345)";
-            body.style.color = "white";
+            body.classList.add("weather-thunderstorm");
             break;
 
         default:
-            body.style.background =
-            "linear-gradient(to right, #89f7fe, #66a6ff)";
-            body.style.color = "black";
+            body.classList.add("weather-clouds");
     }
 }
+
 
 
 async function fetchWeather(city = "Srinagar") {
@@ -196,35 +197,43 @@ async function fetchForecast(city = "Srinagar") {
             const icon =
             `https://openweathermap.org/img/wn/${day.weather[0].icon}@2x.png`;
 
-            const card = `
-                <div class="forecast-card">
+            
+const card = `
+    <div class="forecast-card">
 
-                    <h3>${dayName}</h3>
+        <p class="forecast-day">${dayName}</p>
 
-                    <img
-                      class="forecast-icon"
-                      src="${icon}"
-                    >
+        <img
+            class="forecast-icon"
+            src="${icon}"
+            alt="${day.weather[0].description}"
+        >
 
-                     <h4>${day.weather[0].main}</h4>
+        <p class="forecast-condition">
+            ${day.weather[0].main}
+        </p>
 
-                    <h2>
-                      ${Math.round(day.main.temp)}°C
-                    </h2>
+        <h2 class="forecast-main-temp">
+            ${Math.round(day.main.temp)}°C
+        </h2>
 
-                    <p>
-                      ${Math.round(day.main.temp_min)}°
-                      /
-                      ${Math.round(day.main.temp_max)}°
-                    </p>
+        <div class="forecast-temp">
+            <span class="max-temp">
+                ${Math.round(day.main.temp_max)}°
+            </span>
+            /
+            <span class="min-temp">
+                ${Math.round(day.main.temp_min)}°
+            </span>
+        </div>
 
-                    <p>
-                      Humidity:
-                      ${day.main.humidity}%
-                    </p>
+        <p class="forecast-humidity">
+            Humidity: ${day.main.humidity}%
+        </p>
 
-                </div>
-            `;
+    </div>
+  `;
+
 
             forecastContainer.innerHTML += card;
 
